@@ -4,24 +4,56 @@ const SCRIPT_URL = cfg.appsScriptUrl || "";
 let audioCtx = null;
 let isPlaying = false;
 let melodyTimer = null;
+let invitationOpened = false;
 
 function openInvitation() {
+  if (invitationOpened) return;
+  invitationOpened = true;
+
   const screen = document.getElementById("envelope-screen");
   const envelope = document.getElementById("envelopeBox");
-  if (!screen || !envelope) return;
+  const audioBtn = document.getElementById("audioToggle");
 
-  envelope.classList.add("opening");
-  setTimeout(function () {
-    screen.classList.add("fade-out");
-    document.body.classList.remove("locked");
+  document.body.classList.remove("locked");
+  document.body.style.overflow = "auto";
+  document.body.style.height = "auto";
+
+  if (envelope) {
+    envelope.classList.add("opening");
+  }
+
+  if (audioBtn) {
+    audioBtn.classList.add("visible");
+  }
+
+  if (screen) {
+    screen.classList.add("opening");
+    screen.classList.add("opened");
+    screen.style.pointerEvents = "none";
+    setTimeout(function () {
+      screen.style.display = "none";
+    }, 900);
+  }
+
+  try {
     startMusic();
-  }, 650);
+  } catch (e) {}
 }
+
+window.openInvitation = openInvitation;
+
+document.addEventListener("DOMContentLoaded", function () {
+  const screen = document.getElementById("envelope-screen");
+  if (screen) {
+    screen.addEventListener("click", openInvitation);
+  }
+});
 
 function scrollToNext() {
   const el = document.getElementById("detailsSection");
   if (el) el.scrollIntoView({ behavior: "smooth" });
 }
+window.scrollToNext = scrollToNext;
 
 function updateAudioIcon() {
   const soundOn = document.getElementById("iconSoundOn");
@@ -116,7 +148,58 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// إرسال النموذج إلى Google Apps Script (يحفظ في Sheet ويبعت إيميل)
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function renderMessages(items) {
+  const listEl = document.getElementById("messagesList");
+  if (!listEl) return;
+
+  if (!Array.isArray(items) || items.length === 0) {
+    listEl.innerHTML = "";
+    return;
+  }
+
+  listEl.innerHTML = items
+    .map(function (m) {
+      return (
+        '<div style="background:#fff;border:1px solid rgba(184,146,74,0.28);border-radius:12px;padding:12px 14px;margin-bottom:10px;">' +
+        '<div style="font-weight:700;color:#4a3525;font-size:0.95rem;">' +
+        escapeHtml(m.name) +
+        ' <span style="font-weight:400;color:#8c735b;font-size:0.78rem;">(' +
+        escapeHtml(m.createdAt || "") +
+        ")</span></div>" +
+        '<div style="color:#5c4433;margin-top:4px;white-space:pre-wrap;font-size:0.92rem;">' +
+        escapeHtml(m.message) +
+        "</div></div>"
+      );
+    })
+    .join("");
+}
+
+async function loadMessages() {
+  if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_YOUR")) return;
+  try {
+    const url = new URL(SCRIPT_URL);
+    url.searchParams.set("action", "messages");
+    url.searchParams.set("t", String(Date.now()));
+    const res = await fetch(url.toString(), { method: "GET" });
+    const data = await res.json();
+    if (data && Array.isArray(data.messages)) {
+      renderMessages(data.messages);
+    }
+  } catch (e) {}
+}
+
+loadMessages();
+
+// إرسال النموذج إلى Google Apps Script (يبعت إيميل ويحدّث العرض على الويب)
 const rsvpForm = document.getElementById("rsvpForm");
 const submitBtn = document.getElementById("submitBtn");
 const formStatus = document.getElementById("formStatus");
@@ -172,8 +255,9 @@ if (rsvpForm) {
 
       rsvpForm.reset();
       formStatus.className = "status-msg success";
-      formStatus.textContent = "تم إرسال تهنئتك بنجاح وتسجيلها، شكراً لمشاركتنا فرحتنا.";
+      formStatus.textContent = "تم إرسال تهنئتك بنجاح، شكراً لمشاركتنا فرحتنا.";
       formStatus.style.display = "block";
+      setTimeout(loadMessages, 1000);
     } catch (err) {
       formStatus.className = "status-msg error";
       formStatus.textContent = "حدث خطأ أثناء الإرسال، حاول مرة أخرى.";

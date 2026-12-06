@@ -45,11 +45,12 @@ body.locked {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.4s ease;
+    transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.9s ease;
     overflow: hidden;
 }
 
-#envelope-screen.opened {
+#envelope-screen.opened,
+#envelope-screen.fade-out {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -59,7 +60,7 @@ body.locked {
     position: absolute;
     inset: 0;
     opacity: 0.45;
-    background-image: 
+    background-image:
         radial-gradient(circle at 20% 25%, rgba(255,255,255,0.9) 0%, transparent 45%),
         radial-gradient(circle at 80% 75%, rgba(255,255,255,0.9) 0%, transparent 45%),
         repeating-linear-gradient(45deg, rgba(184, 146, 74, 0.04) 0px, rgba(184, 146, 74, 0.04) 2px, transparent 2px, transparent 14px);
@@ -76,7 +77,7 @@ body.locked {
     opacity: 0;
     z-index: 5;
     pointer-events: none;
-    transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.4s ease;
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1s ease;
 }
 
 #envelope-screen.opening .light-burst {
@@ -90,7 +91,7 @@ body.locked {
     height: min(82vh, 660px);
     background: linear-gradient(160deg, #fcf9f2 0%, #f1e7d6 100%);
     border-radius: 22px;
-    box-shadow: 
+    box-shadow:
         0 25px 60px rgba(74, 53, 37, 0.18),
         inset 0 0 0 1.5px rgba(255, 255, 255, 0.8),
         inset 0 0 30px rgba(184, 146, 74, 0.12);
@@ -122,7 +123,7 @@ body.locked {
     background: linear-gradient(180deg, #faf6ee 0%, #ede1ce 100%);
     clip-path: polygon(0 0, 100% 0, 50% 96%);
     transform-origin: top center;
-    transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), filter 1.2s ease;
+    transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), filter 0.9s ease;
     z-index: 4;
     filter: drop-shadow(0 12px 18px rgba(74, 53, 37, 0.16));
 }
@@ -147,7 +148,8 @@ body.locked {
     pointer-events: none;
 }
 
-#envelope-screen.opening .envelope-flap-top {
+#envelope-screen.opening .envelope-flap-top,
+#envelopeBox.opening .envelope-flap-top {
     transform: rotateX(175deg);
 }
 
@@ -158,7 +160,7 @@ body.locked {
     height: 126px;
     border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
     background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f5ede0 60%, #e4d5be 100%);
-    box-shadow: 
+    box-shadow:
         0 10px 25px rgba(74, 53, 37, 0.22),
         inset 0 3px 6px #ffffff,
         inset 0 -4px 8px rgba(160, 130, 85, 0.35),
@@ -177,7 +179,8 @@ body.locked {
     50% { transform: scale(1.04); box-shadow: 0 14px 32px rgba(184, 146, 74, 0.35), 0 0 0 14px rgba(212, 168, 83, 0); }
 }
 
-#envelope-screen.opening .wax-seal {
+#envelope-screen.opening .wax-seal,
+#envelopeBox.opening .wax-seal {
     transform: translateY(-165px) scale(0.85);
     animation: none;
 }
@@ -206,7 +209,8 @@ body.locked {
     transition: opacity 0.5s ease;
 }
 
-#envelope-screen.opening .open-prompt {
+#envelope-screen.opening .open-prompt,
+#envelopeBox.opening .open-prompt {
     opacity: 0;
 }
 
@@ -228,18 +232,6 @@ body.locked {
     font-size: 1.45rem;
     color: var(--brown-dark);
     letter-spacing: 0.5px;
-}
-
-.sparkle {
-    position: absolute;
-    width: 6px;
-    height: 6px;
-    background: #ffe9a8;
-    border-radius: 50%;
-    box-shadow: 0 0 10px 2px #f6c963;
-    pointer-events: none;
-    z-index: 7;
-    opacity: 0;
 }
 
 /* ================= زر الصوت العائم ================= */
@@ -291,7 +283,7 @@ body.locked {
     align-items: center;
     justify-content: space-between;
     text-align: center;
-    background: 
+    background:
         radial-gradient(circle at top, rgba(255,255,255,0.85), transparent 60%),
         linear-gradient(180deg, #f9f4ec 0%, #f3eadc 100%);
     border-bottom: 1px solid var(--border-soft);
@@ -356,7 +348,7 @@ body.locked {
     border-radius: 50%;
     padding: 8px;
     background: linear-gradient(135deg, #d8b56c 0%, #8c6728 30%, #f2dca6 55%, #9c7432 80%, #dfbe78 100%);
-    box-shadow: 
+    box-shadow:
         0 16px 35px rgba(74, 53, 37, 0.22),
         inset 0 0 12px rgba(255, 255, 255, 0.6);
 }
@@ -599,367 +591,198 @@ body.locked {
     margin-top: 8px;
     padding: 6px 18px;
     background: rgba(184, 146, 74, 0.12);
-    border: 1px solid rgba(184, 146, 74, 0.35);
-    border-radius: 30px;
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
     font-size: 0.95rem;
-    font-weight: 600;
     color: var(--brown-dark);
 }
 
-/* ================= القسم الثالث: العد التنازلي ================= */
-.countdown-section {
-    background-color: var(--card-ivory);
-}
-
-.countdown-title {
-    margin-bottom: 12px;
-}
-
+/* ================= العد التنازلي ================= */
 .countdown-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 10px;
-    margin-top: 18px;
+    margin-top: 16px;
 }
 
 .count-box {
-    background: #ffffff;
+    background: var(--card-ivory);
     border: 1px solid var(--border-soft);
     border-radius: 14px;
-    padding: 14px 6px;
-    box-shadow: 0 6px 18px rgba(74, 53, 37, 0.04);
+    padding: 12px 6px;
+    box-shadow: 0 6px 16px rgba(74, 53, 37, 0.06);
 }
 
 .count-num {
     display: block;
-    font-family: 'Amiri', serif;
-    font-size: 1.9rem;
+    font-size: 1.5rem;
     font-weight: 700;
     color: var(--brown-dark);
-    line-height: 1.2;
 }
 
 .count-label {
-    display: block;
     font-size: 0.82rem;
-    color: var(--brown-text);
-    margin-top: 4px;
-}
-
-/* ================= القسم الرابع: كود اللبس ================= */
-.dresscode-section {
-    background: linear-gradient(180deg, #f9f4ec 0%, #f5ede0 100%);
-}
-
-.en-tag {
-    font-size: 0.78rem;
-    letter-spacing: 3.5px;
     color: var(--gold-primary);
-    font-weight: 700;
-    margin-bottom: 4px;
-    display: block;
 }
 
-.dress-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin: 24px 0;
-}
-
-.dress-card {
-    background: var(--card-ivory);
-    border: 1px solid var(--border-soft);
-    border-radius: 18px;
-    padding: 24px 14px;
-    box-shadow: 0 8px 22px rgba(74, 53, 37, 0.05);
-    position: relative;
-}
-
-.dress-card::before, .dress-card::after {
-    content: '✦';
-    position: absolute;
-    top: 10px;
-    font-size: 0.7rem;
-    color: var(--gold-primary);
-    opacity: 0.6;
-}
-.dress-card::before { right: 12px; }
-.dress-card::after { left: 12px; }
-
-.dress-icon-ring {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    border: 1px solid var(--border-soft);
-    background: #f8f3eb;
-    margin: 0 auto 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.dress-en {
-    font-size: 0.78rem;
-    color: #9b8572;
-    letter-spacing: 1px;
-    display: block;
-    margin-bottom: 4px;
-}
-
-.dress-color-name {
-    font-family: 'Aref Ruqaa', serif;
-    font-size: 1.55rem;
-    margin-bottom: 10px;
-    display: block;
-}
-
-.dress-desc {
-    font-size: 0.84rem;
-    color: var(--brown-text);
-    line-height: 1.6;
-    margin-bottom: 14px;
-}
-
-.color-pill {
-    width: 44px;
-    height: 7px;
-    border-radius: 10px;
-    margin: 0 auto;
-}
-
-.dress-closing {
-    margin-bottom: 0;
-    font-size: 1.1rem;
-}
-
-/* ================= القسم الخامس: الموقع والخريطة ================= */
-.location-section {
-    background-color: var(--card-ivory);
-}
-
+/* ================= الموقع والخريطة ================= */
 .venue-name-ar {
     font-family: 'Aref Ruqaa', serif;
-    font-size: 1.85rem;
+    font-size: 1.65rem;
     color: var(--brown-dark);
-    margin-top: 8px;
 }
 
 .venue-name-en {
     font-size: 0.85rem;
-    letter-spacing: 2.5px;
+    letter-spacing: 1px;
     color: var(--gold-primary);
-    margin: 6px 0 20px;
+    margin-bottom: 16px;
 }
 
-.venue-subhead { font-size: 1.85rem; }
-.map-sub { margin-bottom: 16px; }
-
 .venue-photo-card {
-    width: 100%;
-    height: 210px;
-    border-radius: 20px;
+    border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 12px 28px rgba(74, 53, 37, 0.14);
-    border: 2px solid #ffffff;
-    margin-bottom: 28px;
-    position: relative;
+    border: 1px solid var(--border-soft);
+    margin-bottom: 20px;
 }
 
 .venue-photo-card img {
     width: 100%;
-    height: 100%;
+    height: 190px;
     object-fit: cover;
+    display: block;
 }
 
 .map-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 11px 24px;
-    background: #ffffff;
-    border: 1px solid var(--border-soft);
-    border-radius: 30px;
-    color: var(--brown-dark);
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: var(--gold-primary);
+    color: #fff;
     text-decoration: none;
-    font-family: 'Amiri', serif;
-    font-size: 1.15rem;
     font-weight: 700;
-    box-shadow: 0 6px 18px rgba(74, 53, 37, 0.08);
-    margin-bottom: 16px;
-    transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.map-btn:hover {
-    background: #fdf9f2;
-    transform: translateY(-2px);
+    margin: 10px 0 18px;
 }
 
 .map-embed-box {
-    width: 100%;
-    height: 230px;
-    border-radius: 20px;
+    border-radius: 16px;
     overflow: hidden;
-    border: 1.5px solid var(--border-soft);
-    box-shadow: 0 8px 24px rgba(74, 53, 37, 0.08);
-    margin-bottom: 22px;
+    border: 1px solid var(--border-soft);
+    margin-bottom: 18px;
 }
 
 .map-embed-box iframe {
     width: 100%;
-    height: 100%;
+    height: 220px;
     border: 0;
+    display: block;
 }
 
-/* ================= القسم السادس: اتركوا لنا كلمة ================= */
-.guestbook-section {
-    background: linear-gradient(180deg, #f8f3eb 0%, #f1e8da 100%);
-    border-bottom: none;
-}
-
+/* ================= النموذج والتذييل ================= */
 .form-card {
+    position: relative;
     background: var(--card-ivory);
     border: 1px solid var(--border-soft);
-    border-radius: 24px;
-    padding: 32px 20px 26px;
-    box-shadow: 0 12px 32px rgba(74, 53, 37, 0.07);
-    position: relative;
-    margin-top: 22px;
+    border-radius: 20px;
+    padding: 26px 18px 22px;
+    box-shadow: 0 10px 24px rgba(74, 53, 37, 0.06);
 }
 
 .form-top-badge {
     position: absolute;
-    top: -16px;
+    top: -14px;
     left: 50%;
     transform: translateX(-50%);
-    width: 56px;
-    height: 30px;
-    background: var(--card-ivory);
-    border: 1px solid var(--border-soft);
-    border-radius: 20px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--gold-primary);
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--gold-primary);
     font-size: 0.85rem;
 }
 
 .field-group {
     text-align: right;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
 }
 
 .field-group label {
     display: block;
-    font-family: 'Aref Ruqaa', serif;
-    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 6px;
     color: var(--brown-dark);
-    margin-bottom: 8px;
+    font-size: 0.92rem;
 }
 
 .field-group input,
 .field-group textarea {
     width: 100%;
-    background: #ffffff;
-    border: 1px solid rgba(184, 146, 74, 0.32);
-    border-radius: 14px;
-    padding: 13px 15px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid rgba(184, 146, 74, 0.35);
+    background: #fff;
     font-family: 'Cairo', sans-serif;
-    font-size: 0.98rem;
+    font-size: 0.92rem;
     color: var(--brown-dark);
-    outline: none;
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.field-group input:focus,
-.field-group textarea:focus {
-    border-color: var(--gold-primary);
-    box-shadow: 0 0 0 3px rgba(184, 146, 74, 0.14);
 }
 
 .field-group textarea {
-    min-height: 120px;
+    min-height: 95px;
     resize: vertical;
 }
 
 .submit-btn {
     width: 100%;
-    padding: 14px;
-    background: var(--brown-dark);
-    color: #fdfaf5;
+    padding: 11px 18px;
     border: none;
-    border-radius: 14px;
-    font-family: 'Aref Ruqaa', serif;
-    font-size: 1.35rem;
+    border-radius: 12px;
+    background: var(--brown-dark);
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.98rem;
     cursor: pointer;
-    position: relative;
-    overflow: hidden;
-    transition: background 0.25s ease, transform 0.15s ease;
-}
-
-.submit-btn::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 3px;
-    background: var(--gold-primary);
-    border-radius: 3px;
-}
-
-.submit-btn:hover {
-    background: #3b291c;
-}
-
-.submit-btn:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
 }
 
 .status-msg {
-    margin-top: 14px;
-    padding: 12px;
-    border-radius: 12px;
-    font-size: 0.95rem;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.9rem;
     display: none;
 }
 
 .status-msg.success {
-    display: block;
-    background: rgba(46, 125, 50, 0.1);
-    color: #256029;
-    border: 1px solid rgba(46, 125, 50, 0.25);
+    background: #e8f6ee;
+    color: #1c6b3f;
+    border: 1px solid #bce3cd;
 }
 
 .status-msg.error {
-    display: block;
-    background: rgba(183, 28, 28, 0.08);
-    color: #8e1b1b;
-    border: 1px solid rgba(183, 28, 28, 0.25);
+    background: #fdecec;
+    color: #a62626;
+    border: 1px solid #f4c0c0;
 }
 
-/* ================= التذييل ================= */
 footer {
     padding: 36px 20px 44px;
     text-align: center;
-    background: #efe6d7;
-}
-
-.footer-ornament {
-    margin-bottom: 10px;
+    background: #f5ede0;
 }
 
 .footer-names {
-    font-family: 'Aref Ruqaa', serif;
-    font-size: 1.9rem;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
     color: var(--brown-dark);
-    margin-bottom: 6px;
 }
 
 .footer-note {
-    font-family: 'Amiri', serif;
-    font-size: 1.1rem;
+    font-size: 0.9rem;
     color: var(--brown-text);
+    margin-top: 4px;
 }

@@ -6,6 +6,6 @@ const WEDDING_CONFIG = {
   venueName: "قاعة سما للافراح",
   venueAddress: "بنها، القليوبية",
   mapsUrl: "https://maps.app.goo.gl/URWDkzK5TkMbKYFh8",
-  appsScriptUrl: "https://script.google.com/macros/s/AKfycbwCS8e4Kf4EJx1q9N73fYu23kYFwWWezYrs0Cu0lH05tKQPSwvqBpIsMaAsSKQACa-95Q/exec",
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbx-I9UDppbGlSnyRsXU0130JxHSlTT5daNo2_PjYDJEUe4wItCQv9pipf2Rn6U1K331mA/exec",
   notifyEmail: "bahgtmahmoud03@gmail.com"
 };
