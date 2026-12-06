@@ -1,96 +1,351 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دعوة فرح محمد ورقية — 31 ديسمبر</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>دعوة زفاف محمد &amp; رقية | 31 ديسمبر 2026</title>
+
+    <!-- معاينة الرابط كسطر عنوان فقط -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mohamed &amp; Roqaya">
+    <meta property="og:url" content="https://bahgat-mahmoud.github.io/mohamed-roqaya-wedding/">
+    <meta property="og:title" content="دعوة زفاف محمد &amp; رقية | 31 ديسمبر 2026">
+    <meta property="og:locale" content="ar_AR">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="دعوة زفاف محمد &amp; رقية | 31 ديسمبر 2026">
+
+    <!-- خطوط عربية فاخرة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <!-- ملف التنسيق -->
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div class="container">
-    <section class="card hero">
-      <img
-        id="coupleImage"
-        class="couple-photo"
-        src="couple.jpg"
-        alt="محمد ورقية"
-        onload="this.style.display='block'"
-        onerror="this.style.display='none'"
-      />
-      <span class="tag">دعوة زفاف مبارك</span>
-      <h1 class="names" id="coupleTitle">محمد &amp; رقية</h1>
-      <p class="subtitle">
-        تتشرف أسرتا العروسين بدعوتكم لمشاركتنا فرحتنا وأجمل لحظات العمر، ويسعدنا تأكيد حضوركم وكتابة كلماتكم الطيبة.
-      </p>
+<body class="locked">
 
-      <div class="details-grid">
-        <div class="detail-box">
-          <span class="detail-label">التاريخ</span>
-          <div class="detail-value" id="eventDate">الخميس 31 ديسمبر 2026</div>
+    <!-- زر التحكم في الموسيقى -->
+    <button id="audioToggle" class="audio-btn" title="تشغيل / إيقاف الصوت" aria-label="الصوت">
+        <svg id="iconSoundOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <svg id="iconSoundOff" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+    </button>
+
+    <!-- ================= شاشة الظرف الافتتاحية ================= -->
+    <div id="envelope-screen" onclick="openInvitation()">
+        <div class="embossed-pattern"></div>
+        <div class="light-burst"></div>
+
+        <div class="envelope-wrapper" id="envelopeBox">
+            <svg class="floral-relief floral-top" viewBox="0 0 200 200">
+                <g fill="none" stroke="#c5a467" stroke-width="2.5">
+                    <circle cx="100" cy="65" r="22"/>
+                    <circle cx="100" cy="65" r="10"/>
+                    <path d="M100 43 C90 20, 110 20, 100 43 Z"/>
+                    <path d="M78 65 C55 55, 55 75, 78 65 Z"/>
+                    <path d="M122 65 C145 55, 145 75, 122 65 Z"/>
+                    <path d="M84 82 C65 100, 80 112, 84 82 Z"/>
+                    <path d="M116 82 C135 100, 120 112, 116 82 Z"/>
+                    <path d="M45 95 Q100 60 155 95" stroke-width="1.5"/>
+                </g>
+            </svg>
+
+            <svg class="floral-relief floral-bottom" viewBox="0 0 200 200">
+                <g fill="none" stroke="#c5a467" stroke-width="2.5">
+                    <circle cx="100" cy="65" r="22"/>
+                    <circle cx="100" cy="65" r="10"/>
+                    <path d="M100 43 C90 20, 110 20, 100 43 Z"/>
+                    <path d="M78 65 C55 55, 55 75, 78 65 Z"/>
+                    <path d="M122 65 C145 55, 145 75, 122 65 Z"/>
+                    <path d="M45 95 Q100 60 155 95" stroke-width="1.5"/>
+                </g>
+            </svg>
+
+            <div class="envelope-sides"></div>
+            <div class="envelope-flap-top"></div>
+            <div class="envelope-flap-bottom"></div>
+
+            <div class="wax-seal">
+                <div class="wax-seal-inner">
+                    بِسْمِ اللَّهِ<br>الرَّحْمَنِ الرَّحِيمِ
+                </div>
+            </div>
+
+            <div class="open-prompt">
+                <span class="open-arrow">⌃</span>
+                <span>اضغط لفتح الدعوة</span>
+            </div>
         </div>
-        <div class="detail-box">
-          <span class="detail-label">المكان</span>
-          <div class="detail-value" id="eventVenue">قاعة سما للافراح — بنها، القليوبية</div>
-        </div>
-      </div>
+    </div>
 
-      <div class="actions-row">
-        <a class="btn btn-primary" id="mapsLink" href="https://maps.app.goo.gl/URWDkzK5TkMbKYFh8" target="_blank" rel="noopener noreferrer">
-          📍 موقع القاعة على خرائط جوجل
-        </a>
-        <a class="btn btn-secondary" href="#messagesSection">
-          💌 عرض الرسائل والتهاني على الويب
-        </a>
-      </div>
-    </section>
+    <!-- ================= محتوى الدعوة الرئيسي ================= -->
+    <main class="invitation-wrapper">
 
-    <section class="card">
-      <h2>تأكيد الحضور وكتابة رسالة</h2>
-      <form id="rsvpForm" novalidate>
-        <div class="field">
-          <label for="guestName">الاسم بالكامل *</label>
-          <input type="text" id="guestName" name="guestName" required placeholder="اكتب اسمك هنا" />
-        </div>
+        <!-- 1. بطاقة العروسين والصورة -->
+        <section class="hero-card">
+            <div class="hero-frame"></div>
 
-        <div class="field">
-          <label for="attendance">حالة الحضور *</label>
-          <select id="attendance" name="attendance" required>
-            <option value="سأحضر بإذن الله">سأحضر بإذن الله</option>
-            <option value="قد أحضر">قد أحضر</option>
-            <option value="أعتذر عن الحضور">أعتذر عن الحضور</option>
-          </select>
-        </div>
+            <div class="quran-header">وَخَلَقْنَاكُمْ أَزْوَاجًا</div>
 
-        <div class="field">
-          <label for="guestsCount">عدد المرافقين (شاملاً لك)</label>
-          <input type="number" id="guestsCount" name="guestsCount" min="1" max="10" value="1" />
-        </div>
+            <div class="couple-portrait-zone">
+                <span class="initial-letter">م</span>
+                <div class="oval-gold-frame">
+                    <div class="portrait-inner">
+                        <img id="coupleImage" src="couple.jpg" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80'" alt="Mohamed &amp; Roqaya">
+                    </div>
+                </div>
+                <span class="initial-letter">ر</span>
+            </div>
 
-        <div class="field">
-          <label for="message">رسالتك أو تهنئتك للعروسين *</label>
-          <textarea id="message" name="message" required placeholder="اكتب تهنئتك أو رسالتك هنا لتظهر على صفحة الويب وتصل عبر البريد الإلكتروني..."></textarea>
-        </div>
+            <div>
+                <h1 class="english-names" id="coupleTitle">Mohamed &amp; Roqaya</h1>
+                <div class="hero-date-row">
+                    <span>31</span>
+                    <span class="dot">•</span>
+                    <span>ديسمبر</span>
+                    <span class="dot">•</span>
+                    <span>2026</span>
+                </div>
+                <div class="hero-day-line">
+                    <span class="line"></span>
+                    <span id="eventTimeLine">الخميس — 31 ديسمبر 2026</span>
+                    <span class="line"></span>
+                </div>
+            </div>
 
-        <button type="submit" class="btn btn-primary" id="submitBtn">إرسال الرسالة وتأكيد الحضور</button>
-        <div class="status-msg" id="statusMsg" role="alert"></div>
-      </form>
-    </section>
+            <div class="scroll-down-hint" onclick="scrollToNext()">
+                <span>مرر للأسفل</span>
+                <div class="scroll-circle">⌄</div>
+            </div>
+        </section>
 
-    <section class="card" id="messagesSection">
-      <div class="section-header">
-        <h2>دفتر الرسائل والتهاني</h2>
-        <button type="button" class="btn btn-secondary" id="refreshMessagesBtn">تحديث الرسائل</button>
-      </div>
-      <div class="messages-list" id="messagesList">
-        <p class="muted-note">جاري تحميل الرسائل...</p>
-      </div>
-    </section>
-  </div>
+        <!-- 2. الآية الكريمة وتفاصيل الدعوة -->
+        <section class="section-block verse-section" id="detailsSection">
+            <div class="hearts-row">♡ ♢ ♡</div>
+            <div class="quran-label">قال تعالى</div>
+            <p class="quran-verse">
+                وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا
+                <br>
+                وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ
+            </p>
+            <div class="sadaqa">صدق الله العظيم</div>
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+            <p class="invitation-body">
+                على ضفاف الفرح، وتحت ظلال المودّة والرحمة،
+                وبقلوب تفيض حمدًا لله وشكرًا على تمام نعمته،
+                يتشرّف كلٌّ من
+            </p>
+
+            <div class="couple-ar-names">
+                <div class="person-box">
+                    <small>العريس</small>
+                    <strong>محمد</strong>
+                </div>
+                <div class="heart-sep">♥</div>
+                <div class="person-box">
+                    <small>العروسة</small>
+                    <strong>رقية</strong>
+                </div>
+            </div>
+
+            <p class="invitation-body invite-subtext">
+                بدعوتكم لمشاركتهم فرحة العمر وحفل زفافهم،
+                لتكتمل بهجة الليلة بحضوركم الكريم
+            </p>
+
+            <div class="full-date-banner" id="fullDateBanner">الخميس ٣١ ديسمبر ٢٠٢٦</div>
+            <div class="time-note" id="venueBanner">قاعة سما للافراح — بنها، القليوبية</div>
+        </section>
+
+        <!-- 3. العد التنازلي -->
+        <section class="section-block countdown-section">
+            <div class="divider-ornament">
+                <span class="line"></span>
+                <span class="diamond">✦</span>
+                <span class="line"></span>
+            </div>
+            <p class="section-subtitle countdown-title">وموعد فرحتنا يقترب...</p>
+
+            <div class="countdown-grid">
+                <div class="count-box">
+                    <span class="count-num" id="days">00</span>
+                    <span class="count-label">يوم</span>
+                </div>
+                <div class="count-box">
+                    <span class="count-num" id="hours">00</span>
+                    <span class="count-label">ساعة</span>
+                </div>
+                <div class="count-box">
+                    <span class="count-num" id="minutes">00</span>
+                    <span class="count-label">دقيقة</span>
+                </div>
+                <div class="count-box">
+                    <span class="count-num" id="seconds">00</span>
+                    <span class="count-label">ثانية</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. الموقع والخريطة -->
+        <section class="section-block location-section">
+            <div class="divider-ornament">
+                <span class="line"></span>
+                <span class="diamond">✦</span>
+                <span class="line"></span>
+            </div>
+            <h2 class="section-title-ruqaa">الموقع</h2>
+            <p class="section-subtitle">نلتقي هنا لنشارككم فرحتنا</p>
+
+            <h3 class="venue-name-ar">قاعة سما للافراح</h3>
+            <div class="venue-name-en">SAMA HALL — BANHA, QALYUBIA</div>
+
+            <div class="venue-photo-card">
+                <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80" alt="قاعة سما للافراح">
+            </div>
+
+            <div class="divider-ornament">
+                <span class="line"></span>
+                <span class="diamond">✦</span>
+                <span class="line"></span>
+            </div>
+            <h3 class="section-title-ruqaa venue-subhead">نلتقي هنا</h3>
+            <p class="section-subtitle map-sub">للوصول إلى قاعة سما للافراح ببنها القليوبية بسهولة</p>
+
+            <a id="mapsLink" href="https://maps.app.goo.gl/URWDkzK5TkMbKYFh8" target="_blank" rel="noopener noreferrer" class="map-btn">
+                <span>📍</span>
+                <span>فتح الموقع على الخريطة</span>
+            </a>
+
+            <div class="map-embed-box">
+                <iframe
+                    loading="lazy"
+                    allowfullscreen
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://maps.google.com/maps?q=%D9%82%D8%A7%D8%B9%D8%A9%20%D8%B3%D9%85%D8%A7%20%D9%84%D9%84%D8%A7%D9%81%D8%B1%D8%A7%D8%AD%20%D8%A8%D9%86%D9%87%D8%A7%20%D8%A7%D9%84%D9%82%D9%84%D9%8A%D9%88%D8%A8%D9%8A%D8%A9&t=&z=15&ie=UTF8&iwloc=&output=embed">
+                </iframe>
+            </div>
+
+            <p class="section-subtitle no-margin">في انتظاركم بكل حب</p>
+        </section>
+
+        <!-- 5. نموذج تأكيد الحضور وترك رسالة -->
+        <section class="section-block guestbook-section">
+            <div class="divider-ornament">
+                <span class="line"></span>
+                <span class="diamond">✦</span>
+                <span class="line"></span>
+            </div>
+            <span class="quran-label">من القلب إلى القلب</span>
+            <h2 class="section-title-ruqaa">اتركوا لنا كلمة</h2>
+            <p class="section-subtitle">كلماتكم الجميلة ستبقى ذكرى مميزة من يومنا وتظهر على الويب</p>
+
+            <div class="form-card">
+                <div class="form-top-badge">✦</div>
+
+                <form id="rsvpForm">
+                    <div class="field-group">
+                        <label for="guestName">الاسم الكريم</label>
+                        <input
+                            type="text"
+                            id="guestName"
+                            name="الاسم"
+                            placeholder="اكتب الاسم ثنائي على الأقل..."
+                            pattern="^\s*\S+(?:\s+\S+)+\s*$"
+                            title="يرجى إدخال الاسم ثنائي على الأقل (اسمين أو أكثر)"
+                            required
+                        >
+                    </div>
+
+                    <div class="field-group">
+                        <label for="guestMessage">رسالتكم</label>
+                        <textarea
+                            id="guestMessage"
+                            name="الرسالة"
+                            placeholder="اكتبوا لنا تهنئتكم وتأكيد حضوركم (كلمتين على الأقل)..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">إرسال</button>
+
+                    <div id="formStatus" class="status-msg"></div>
+                </form>
+
+                <div class="messages-wall-box" id="messagesWallBox" style="margin-top: 24px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+                        <h3 style="margin:0; font-size:1.1rem;">كلمات وتهاني المدعوين</h3>
+                        <button type="button" id="refreshMessagesBtn" class="map-btn" style="padding:6px 12px; font-size:0.85rem;">تحديث</button>
+                    </div>
+                    <div id="messagesList">جاري تحميل الرسائل...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- التذييل -->
+        <footer>
+            <div class="divider-ornament footer-ornament">
+                <span class="line"></span>
+                <span class="diamond">♥</span>
+                <span class="line"></span>
+            </div>
+            <div class="footer-names">Mohamed &amp; Roqaya</div>
+            <p class="footer-note">وجودكم وكلماتكم أجمل ما يكمل فرحتنا</p>
+        </footer>
+
+    </main>
+
+    <!-- ملفات الجافاسكريبت بالترتيب -->
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+    <script>
+        (function () {
+            function stopMusicOnExit() {
+                try {
+                    if (typeof isPlaying !== 'undefined') {
+                        isPlaying = false;
+                    }
+                    if (typeof melodyTimer !== 'undefined' && melodyTimer) {
+                        clearInterval(melodyTimer);
+                        melodyTimer = null;
+                    }
+                    if (typeof audioCtx !== 'undefined' && audioCtx && typeof audioCtx.suspend === 'function') {
+                        audioCtx.suspend().catch(function () {});
+                    }
+                } catch (e) {}
+
+                document.querySelectorAll('audio').forEach(function (audioEl) {
+                    audioEl.pause();
+                    audioEl.currentTime = 0;
+                });
+
+                if (typeof updateAudioIcon === 'function') {
+                    try {
+                        updateAudioIcon();
+                        return;
+                    } catch (e) {}
+                }
+
+                const soundOn = document.getElementById('iconSoundOn');
+                const soundOff = document.getElementById('iconSoundOff');
+                if (soundOn) soundOn.style.display = 'none';
+                if (soundOff) soundOff.style.display = 'block';
+            }
+
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) {
+                    stopMusicOnExit();
+                }
+            });
+
+            window.addEventListener('pagehide', stopMusicOnExit);
+        })();
+    </script>
 </body>
 </html>
