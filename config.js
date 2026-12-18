@@ -1,6 +1,6 @@
 const WEDDING_CONFIG = {
     // رابط Google Apps Script Web App الخاص بمحمد ورقية
-    googleScriptUrl: "https://script.google.com/macros/s/AKfycbw6DjB-PrJl8PAzVTCHRzBs6BZpjky2blXHhtkHf_oEnrFlE-XSH8caogY6UKlPhT2ROw/exec",
+    googleScriptUrl: "https://script.google.com/macros/s/AKfycbwF7XY1-yXVcyu3JyIiSOFe6gOh6SDjqRARReXTOuyvC7O3PeSYO7rdBwygko2gj-3V8w/exec",
 
     // موعد الفرح للعد التنازلي
     weddingDateISO: "December 31, 2026 20:00:00",
