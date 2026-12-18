@@ -1,270 +1,262 @@
-const cfg = window.WEDDING_CONFIG || {};
-const SCRIPT_URL = cfg.appsScriptUrl || "";
-
+/* ================= 1. الصوت الهادئ المدمج ================= */
 let audioCtx = null;
 let isPlaying = false;
 let melodyTimer = null;
-let invitationOpened = false;
 
-function openInvitation() {
-  if (invitationOpened) return;
-  invitationOpened = true;
+function startSoftMusic() {
+    try {
+        clearInterval(melodyTimer);
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
 
-  const screen = document.getElementById("envelope-screen");
-  const envelope = document.getElementById("envelopeBox");
-  const audioBtn = document.getElementById("audioToggle");
+        isPlaying = true;
+        document.getElementById('audioToggle').classList.add('visible');
+        updateAudioIcon();
 
-  document.body.classList.remove("locked");
-  document.body.style.overflow = "auto";
-  document.body.style.height = "auto";
+        const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
+        let step = 0;
 
-  if (envelope) {
-    envelope.classList.add("opening");
-  }
+        function playNote() {
+            if (!isPlaying || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
 
-  if (audioBtn) {
-    audioBtn.classList.add("visible");
-  }
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(notes[step % notes.length], now);
 
-  if (screen) {
-    screen.classList.add("opening");
-    screen.classList.add("opened");
-    screen.style.pointerEvents = "none";
-    setTimeout(function () {
-      screen.style.display = "none";
-    }, 900);
-  }
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(WEDDING_CONFIG.musicVolume, now + 0.15);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
 
-  try {
-    startMusic();
-  } catch (e) {}
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 2.5);
+            step++;
+        }
+
+        playNote();
+        melodyTimer = setInterval(playNote, WEDDING_CONFIG.musicNoteIntervalMs);
+    } catch (e) {
+        console.log('Audio blocked');
+    }
 }
 
-window.openInvitation = openInvitation;
+function updateAudioIcon() {
+    document.getElementById('iconSoundOn').style.display = isPlaying ? 'block' : 'none';
+    document.getElementById('iconSoundOff').style.display = isPlaying ? 'none' : 'block';
+}
 
-document.addEventListener("DOMContentLoaded", function () {
-  const screen = document.getElementById("envelope-screen");
-  if (screen) {
-    screen.addEventListener("click", openInvitation);
-  }
+document.getElementById('audioToggle').addEventListener('click', () => {
+    if (isPlaying) {
+        isPlaying = false;
+        clearInterval(melodyTimer);
+    } else {
+        startSoftMusic();
+    }
+    updateAudioIcon();
+});
+
+/* ================= 2. فتح الظرف والتمرير السلس بدون تعليق الموبايل ================= */
+let autoScrollActive = false;
+
+function createSparkles() {
+    const screen = document.getElementById('envelope-screen');
+    for (let i = 0; i < 20; i++) {
+        const sp = document.createElement('div');
+        sp.className = 'sparkle';
+        const angle = (Math.PI * 2 * i) / 20;
+        const dist = 60 + Math.random() * 160;
+        sp.style.left = '50%';
+        sp.style.top = '50%';
+        sp.style.transition = 'transform 1.3s ease-out, opacity 1.3s ease-out';
+        screen.appendChild(sp);
+
+        requestAnimationFrame(() => {
+            sp.style.opacity = '1';
+            sp.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) scale(1.3)`;
+            setTimeout(() => { sp.style.opacity = '0'; }, 850);
+        });
+    }
+}
+
+function openInvitation() {
+    const screen = document.getElementById('envelope-screen');
+    if (screen.classList.contains('opening')) return;
+
+    screen.classList.add('opening');
+    createSparkles();
+    startSoftMusic();
+
+    setTimeout(() => {
+        screen.classList.add('opened');
+        document.body.classList.remove('locked');
+        startGentleAutoScroll();
+    }, 1300);
+}
+
+function startGentleAutoScroll() {
+    setTimeout(() => {
+        autoScrollActive = true;
+        let lastTime = null;
+
+        function step(timestamp) {
+            if (!autoScrollActive) return;
+            if (lastTime !== null) {
+                const delta = timestamp - lastTime;
+                window.scrollBy(0, delta * WEDDING_CONFIG.autoScrollSpeed);
+            }
+            lastTime = timestamp;
+
+            if ((window.innerHeight + window.scrollY) < document.body.offsetHeight - 10) {
+                requestAnimationFrame(step);
+            } else {
+                autoScrollActive = false;
+            }
+        }
+        requestAnimationFrame(step);
+    }, WEDDING_CONFIG.autoScrollDelayMs);
+}
+
+['wheel', 'touchstart', 'touchmove', 'keydown', 'focusin'].forEach(evt => {
+    window.addEventListener(evt, () => { autoScrollActive = false; }, { passive: true });
 });
 
 function scrollToNext() {
-  const el = document.getElementById("detailsSection");
-  if (el) el.scrollIntoView({ behavior: "smooth" });
-}
-window.scrollToNext = scrollToNext;
-
-function updateAudioIcon() {
-  const soundOn = document.getElementById("iconSoundOn");
-  const soundOff = document.getElementById("iconSoundOff");
-  if (!soundOn || !soundOff) return;
-  soundOn.style.display = isPlaying ? "block" : "none";
-  soundOff.style.display = isPlaying ? "none" : "block";
+    autoScrollActive = false;
+    document.getElementById('detailsSection').scrollIntoView({ behavior: 'smooth' });
 }
 
-function playTone(freq, duration, delay) {
-  if (!audioCtx || audioCtx.state === "suspended") return;
-  const now = audioCtx.currentTime + (delay || 0);
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(freq, now);
-  gain.gain.setValueAtTime(0.001, now);
-  gain.gain.exponentialRampToValueAtTime(0.05, now + 0.05);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  osc.start(now);
-  osc.stop(now + duration + 0.02);
-}
+/* ================= 3. العد التنازلي ================= */
+const weddingTarget = new Date(WEDDING_CONFIG.weddingDateISO).getTime();
 
-function startMusic() {
-  try {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!audioCtx) audioCtx = new AudioContextClass();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    isPlaying = true;
-    updateAudioIcon();
-
-    if (melodyTimer) clearInterval(melodyTimer);
-    const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63];
-    let step = 0;
-
-    function playBar() {
-      if (!isPlaying) return;
-      playTone(notes[step % notes.length], 1.1, 0);
-      playTone(notes[(step + 2) % notes.length] * 0.5, 1.4, 0.35);
-      step++;
-    }
-
-    playBar();
-    melodyTimer = setInterval(playBar, 1400);
-  } catch (e) {}
-}
-
-function stopMusic() {
-  isPlaying = false;
-  if (melodyTimer) {
-    clearInterval(melodyTimer);
-    melodyTimer = null;
-  }
-  updateAudioIcon();
-}
-
-const audioToggleBtn = document.getElementById("audioToggle");
-if (audioToggleBtn) {
-  audioToggleBtn.addEventListener("click", function (e) {
-    e.stopPropagation();
-    if (isPlaying) {
-      stopMusic();
-    } else {
-      startMusic();
-    }
-  });
-}
-
-// العد التنازلي ليوم 31 ديسمبر 2026
 function updateCountdown() {
-  const targetDate = new Date("2026-12-31T20:00:00+02:00").getTime();
-  const diff = Math.max(0, targetDate - Date.now());
+    const now = new Date().getTime();
+    const diff = weddingTarget - now;
 
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
-  const seconds = Math.floor((diff / 1000) % 60);
+    if (diff <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+    }
 
-  const dEl = document.getElementById("days");
-  const hEl = document.getElementById("hours");
-  const mEl = document.getElementById("minutes");
-  const sEl = document.getElementById("seconds");
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((diff % (1000 * 60)) / 1000);
 
-  if (dEl) dEl.textContent = String(days).padStart(2, "0");
-  if (hEl) hEl.textContent = String(hours).padStart(2, "0");
-  if (mEl) mEl.textContent = String(minutes).padStart(2, "0");
-  if (sEl) sEl.textContent = String(seconds).padStart(2, "0");
+    document.getElementById('days').textContent = String(d).padStart(2, '0');
+    document.getElementById('hours').textContent = String(h).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(s).padStart(2, '0');
 }
-
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-function escapeHtml(str) {
-  return String(str || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+/* ================= 4. التسجيل في Google Sheet + إرسال الإيميل + إغلاق الفورم ================= */
+const rsvpForm = document.getElementById('rsvpForm');
+const submitBtn = document.getElementById('submitBtn');
+const formStatus = document.getElementById('formStatus');
+const guestNameInput = document.getElementById('guestName');
+const guestMessageInput = document.getElementById('guestMessage');
+
+function countWords(text) {
+    const cleaned = text.trim();
+    if (!cleaned) return 0;
+    return cleaned.split(/\s+/).length;
 }
 
-function renderMessages(items) {
-  const listEl = document.getElementById("messagesList");
-  if (!listEl) return;
-
-  if (!Array.isArray(items) || items.length === 0) {
-    listEl.innerHTML = "";
-    return;
-  }
-
-  listEl.innerHTML = items
-    .map(function (m) {
-      return (
-        '<div style="background:#fff;border:1px solid rgba(184,146,74,0.28);border-radius:12px;padding:12px 14px;margin-bottom:10px;">' +
-        '<div style="font-weight:700;color:#4a3525;font-size:0.95rem;">' +
-        escapeHtml(m.name) +
-        ' <span style="font-weight:400;color:#8c735b;font-size:0.78rem;">(' +
-        escapeHtml(m.createdAt || "") +
-        ")</span></div>" +
-        '<div style="color:#5c4433;margin-top:4px;white-space:pre-wrap;font-size:0.92rem;">' +
-        escapeHtml(m.message) +
-        "</div></div>"
-      );
-    })
-    .join("");
+function escapeHtml(text) {
+    return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }
 
-async function loadMessages() {
-  if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_YOUR")) return;
-  try {
-    const url = new URL(SCRIPT_URL);
-    url.searchParams.set("action", "messages");
-    url.searchParams.set("t", String(Date.now()));
-    const res = await fetch(url.toString(), { method: "GET" });
-    const data = await res.json();
-    if (data && Array.isArray(data.messages)) {
-      renderMessages(data.messages);
-    }
-  } catch (e) {}
-}
+[guestNameInput, guestMessageInput].forEach(input => {
+    input.addEventListener('input', () => {
+        input.setCustomValidity('');
+        if (formStatus.classList.contains('error')) {
+            formStatus.style.display = 'none';
+        }
+    });
+});
 
-loadMessages();
-
-// إرسال النموذج إلى Google Apps Script (يبعت إيميل ويحدّث العرض على الويب)
-const rsvpForm = document.getElementById("rsvpForm");
-const submitBtn = document.getElementById("submitBtn");
-const formStatus = document.getElementById("formStatus");
-
-if (rsvpForm) {
-  rsvpForm.addEventListener("submit", async function (e) {
+rsvpForm.addEventListener('submit', async function (e) {
     e.preventDefault();
+    autoScrollActive = false;
 
-    const nameInput = document.getElementById("guestName");
-    const msgInput = document.getElementById("guestMessage");
-
-    const name = nameInput ? nameInput.value.trim() : "";
-    const message = msgInput ? msgInput.value.trim() : "";
-
-    const wordsCount = name.split(/\s+/).filter(Boolean).length;
-    const msgWords = message.split(/\s+/).filter(Boolean).length;
-
-    if (wordsCount < 2) {
-      formStatus.className = "status-msg error";
-      formStatus.textContent = "من فضلك اكتب الاسم ثنائي على الأقل.";
-      formStatus.style.display = "block";
-      return;
+    const scriptUrl = (WEDDING_CONFIG && WEDDING_CONFIG.googleScriptUrl) ? WEDDING_CONFIG.googleScriptUrl.trim() : '';
+    if (!scriptUrl) {
+        formStatus.textContent = 'برجاء إضافة رابط Google Apps Script في ملف config.js أولاً.';
+        formStatus.className = 'status-msg error';
+        formStatus.style.display = 'block';
+        return;
     }
 
-    if (msgWords < 2) {
-      formStatus.className = "status-msg error";
-      formStatus.textContent = "من فضلك اكتب رسالة من كلمتين على الأقل.";
-      formStatus.style.display = "block";
-      return;
+    const name = guestNameInput.value.trim();
+    const message = guestMessageInput.value.trim();
+
+    if (countWords(name) < 2) {
+        formStatus.textContent = 'يرجى إدخال الاسم ثنائي على الأقل (اسمين أو أكثر).';
+        formStatus.className = 'status-msg error';
+        formStatus.style.display = 'block';
+        guestNameInput.focus();
+        return;
     }
 
-    if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_YOUR")) {
-      formStatus.className = "status-msg error";
-      formStatus.textContent = "برجاء إضافة رابط Google Apps Script في ملف config.js أولاً.";
-      formStatus.style.display = "block";
-      return;
+    if (countWords(message) < 2) {
+        formStatus.textContent = 'يرجى كتابة رسالة لا تقل عن كلمتين.';
+        formStatus.className = 'status-msg error';
+        formStatus.style.display = 'block';
+        guestMessageInput.focus();
+        return;
     }
 
     submitBtn.disabled = true;
-    submitBtn.textContent = "جاري الإرسال...";
-    formStatus.style.display = "none";
+    submitBtn.textContent = 'جاري إرسال وحفظ رسالتكم...';
+    formStatus.style.display = 'none';
 
     try {
-      await fetch(SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          name: name,
-          message: message
-        })
-      });
+        await fetch(scriptUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+                'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify({
+                name: name,
+                message: message
+            })
+        });
 
-      rsvpForm.reset();
-      formStatus.className = "status-msg success";
-      formStatus.textContent = "تم إرسال تهنئتك بنجاح، شكراً لمشاركتنا فرحتنا.";
-      formStatus.style.display = "block";
-      setTimeout(loadMessages, 1000);
+        const safeName = escapeHtml(name);
+        rsvpForm.innerHTML = `
+            <div style="padding: 24px 12px; text-align: center;">
+                <div style="font-size: 2.4rem; color: #b8924a; margin-bottom: 10px;">✓</div>
+                <h3 style="font-family: 'Aref Ruqaa', serif; font-size: 1.65rem; color: #4a3525; margin-bottom: 8px;">
+                    تم إرسال الرسالة بنجاح
+                </h3>
+                <p style="font-family: 'Cairo', sans-serif; font-size: 0.98rem; color: #5c4433; line-height: 1.8; margin-bottom: 10px;">
+                    شكراً لك يا <strong>${safeName}</strong>، وصلت تهنئتك للعروسين بكل حب 🤍
+                </p>
+                <p style="font-family: 'Amiri', serif; font-size: 1.2rem; font-weight: 700; color: #4a3525; background: rgba(184, 146, 74, 0.12); padding: 8px 14px; border-radius: 12px; display: inline-block;">
+                    نتشرف بحضورك في الموعد المحدد — الخميس ٣١ ديسمبر ٢٠٢٦ بقاعة سما للأفراح ببنها، القليوبية
+                </p>
+            </div>
+        `;
     } catch (err) {
-      formStatus.className = "status-msg error";
-      formStatus.textContent = "حدث خطأ أثناء الإرسال، حاول مرة أخرى.";
-      formStatus.style.display = "block";
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "إرسال";
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'إرسال';
+        formStatus.textContent = 'تعذر الاتصال بالإنترنت، يرجى المحاولة مرة أخرى.';
+        formStatus.className = 'status-msg error';
+        formStatus.style.display = 'block';
     }
-  });
-}
+});

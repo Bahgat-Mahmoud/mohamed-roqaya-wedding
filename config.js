@@ -1,11 +1,13 @@
 const WEDDING_CONFIG = {
-  groomName: "محمد",
-  brideName: "رقية",
-  coupleImage: "couple.jpg",
-  eventDateText: "الخميس 31 ديسمبر 2026",
-  venueName: "قاعة سما للافراح",
-  venueAddress: "بنها، القليوبية",
-  mapsUrl: "https://maps.app.goo.gl/URWDkzK5TkMbKYFh8",
-  appsScriptUrl: "https://script.google.com/macros/s/AKfycbx9Wtby2sNJ1XI8sFZ02yHLcEuMjsJgMY7p07pfTYJl1-Qq1kOz6t9_OfJfWQZu-_Qm/exec",
-  notifyEmail: "bahgtmahmoud03@gmail.com"
+    // رابط Google Apps Script Web App الخاص بمحمد ورقية
+    googleScriptUrl: "https://script.google.com/macros/s/AKfycbzgeVxsV-gpPwdshVih3ruM02_q7KE0KRzZ-lFNJX-1y9lu2BbSk4YXXZqVjrt_Ze5Jiw/exec",
+
+    // موعد الفرح للعد التنازلي
+    weddingDateISO: "December 31, 2026 20:00:00",
+
+    // إعدادات الحركة والصوت
+    autoScrollDelayMs: 2600,
+    autoScrollSpeed: 0.048,
+    musicNoteIntervalMs: 1300,
+    musicVolume: 0.045
 };
